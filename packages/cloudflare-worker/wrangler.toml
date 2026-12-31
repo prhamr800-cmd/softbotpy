@@ -1,0 +1,7 @@
+name = "softbotpy-telegram-relay"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Uncomment and set your numeric bot ID (before the colon in your bot token) to lock access:
+# [vars]
+# ALLOWED_BOT_ID = "1234567890"

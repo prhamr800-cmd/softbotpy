@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "softbotpy"
+version = "1.0.0"
+description = "Ultra-fast unified Python SDK for Telegram, Bale, Soroush+, and Rubika supporting Bot API, OTP/MTProto sessions, AES-256-GCM SessionVault, and built-in anti-filter failover"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "SoftBotPy Contributors" }]
+keywords = [
+  "telegram",
+  "bale",
+  "soroush",
+  "rubika",
+  "messaging",
+  "bot",
+  "otp",
+  "mtproto",
+  "session",
+  "async",
+  "http2",
+  "uvloop",
+  "orjson",
+  "anti-filter",
+  "sdk",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Framework :: AsyncIO",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Communications :: Chat",
+  "Topic :: Internet",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = [
+  "httpx[http2]>=0.27.0",
+  "pydantic>=2.7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/softbotpy/softbotpy"
+Documentation = "https://github.com/softbotpy/softbotpy/tree/main/packages/python/docs"
+Repository = "https://github.com/softbotpy/softbotpy"
+Issues = "https://github.com/softbotpy/softbotpy/issues"
+
+[project.optional-dependencies]
+fast = ["orjson>=3.10.0", "cryptography>=42.0.0"]
+otp = ["telethon>=1.36.0", "cryptg>=0.4.0", "cryptography>=42.0.0"]
+turbo = ["orjson>=3.10.0", "msgspec>=0.18.6", "cryptg>=0.4.0", "uvloop>=0.20.0; sys_platform != 'win32'", "cryptography>=42.0.0"]
+ultra = [
+  "orjson>=3.10.0",
+  "msgspec>=0.18.6",
+  "telethon>=1.36.0",
+  "cryptg>=0.4.0",
+  "uvloop>=0.20.0; sys_platform != 'win32'",
+  "cryptography>=42.0.0",
+]
+dev = ["pytest>=8.2.0", "pytest-asyncio>=0.23.0", "ruff>=0.5.0", "mypy>=1.10.0", "build>=1.2.0", "twine>=5.1.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/softbotpy"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/softbotpy", "docs", "tests", "README.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

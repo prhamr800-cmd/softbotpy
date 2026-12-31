@@ -1,0 +1,1508 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SoftBotPy Unified Messaging Schema",
+  "version": "1.0.0",
+  "platforms": [
+    "telegram",
+    "bale",
+    "soroush",
+    "rubika"
+  ],
+  "authModes": [
+    "bot_token",
+    "phone_otp",
+    "session"
+  ],
+  "methods": [
+    {
+      "id": "sendMessage",
+      "python": "send_message",
+      "javascript": "sendMessage",
+      "category": "messaging",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "parseMode",
+          "type": "\"markdown\" | \"html\" | \"plain\"",
+          "required": false
+        },
+        {
+          "name": "replyToMessageId",
+          "type": "string | number",
+          "required": false
+        },
+        {
+          "name": "keyboard",
+          "type": "KeyboardMarkup",
+          "required": false
+        }
+      ],
+      "mappings": {
+        "telegram": "sendMessage",
+        "bale": "sendMessage",
+        "soroush": "sendMessage",
+        "rubika": "sendMessage"
+      }
+    },
+    {
+      "id": "editMessageText",
+      "python": "edit_message_text",
+      "javascript": "editMessageText",
+      "category": "messaging",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "messageId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "keyboard",
+          "type": "KeyboardMarkup",
+          "required": false
+        }
+      ],
+      "mappings": {
+        "telegram": "editMessageText",
+        "bale": "editMessageText",
+        "soroush": "editMessage",
+        "rubika": "editMessageText"
+      }
+    },
+    {
+      "id": "deleteMessage",
+      "python": "delete_message",
+      "javascript": "deleteMessage",
+      "category": "messaging",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "messageId",
+          "type": "string | number",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "deleteMessage",
+        "bale": "deleteMessage",
+        "soroush": "deleteMessage",
+        "rubika": "deleteMessage"
+      }
+    },
+    {
+      "id": "forwardMessage",
+      "python": "forward_message",
+      "javascript": "forwardMessage",
+      "category": "messaging",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "fromChatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "messageId",
+          "type": "string | number",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "forwardMessage",
+        "bale": "forwardMessage",
+        "soroush": "forwardMessage",
+        "rubika": "forwardMessage"
+      }
+    },
+    {
+      "id": "copyMessage",
+      "python": "copy_message",
+      "javascript": "copyMessage",
+      "category": "messaging",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "fromChatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "messageId",
+          "type": "string | number",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "copyMessage",
+        "bale": "copyMessage",
+        "soroush": "sendCopy (fallback)",
+        "rubika": "sendMessage (copy)"
+      }
+    },
+    {
+      "id": "sendBulkMessages",
+      "python": "send_bulk_messages",
+      "javascript": "sendBulkMessages",
+      "category": "messaging",
+      "rateTier": "strict",
+      "params": [
+        {
+          "name": "chatIds",
+          "type": "Array<string | number>",
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "concurrency",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "mappings": {
+        "telegram": "softbotpy.queue",
+        "bale": "softbotpy.queue",
+        "soroush": "softbotpy.queue",
+        "rubika": "softbotpy.queue"
+      }
+    },
+    {
+      "id": "sendPhoto",
+      "python": "send_photo",
+      "javascript": "sendPhoto",
+      "category": "media",
+      "rateTier": "media",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "photo",
+          "type": "InputFile",
+          "required": true
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "mappings": {
+        "telegram": "sendPhoto",
+        "bale": "sendPhoto",
+        "soroush": "uploadFile + sendFile",
+        "rubika": "requestSendFile + sendFile"
+      }
+    },
+    {
+      "id": "sendDocument",
+      "python": "send_document",
+      "javascript": "sendDocument",
+      "category": "media",
+      "rateTier": "media",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "document",
+          "type": "InputFile",
+          "required": true
+        },
+        {
+          "name": "fileName",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "mappings": {
+        "telegram": "sendDocument",
+        "bale": "sendDocument",
+        "soroush": "uploadFile + sendFile",
+        "rubika": "requestSendFile + sendFile"
+      }
+    },
+    {
+      "id": "sendVideo",
+      "python": "send_video",
+      "javascript": "sendVideo",
+      "category": "media",
+      "rateTier": "media",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "video",
+          "type": "InputFile",
+          "required": true
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "mappings": {
+        "telegram": "sendVideo",
+        "bale": "sendVideo",
+        "soroush": "uploadFile + sendFile",
+        "rubika": "requestSendFile + sendFile"
+      }
+    },
+    {
+      "id": "sendAudio",
+      "python": "send_audio",
+      "javascript": "sendAudio",
+      "category": "media",
+      "rateTier": "media",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "audio",
+          "type": "InputFile",
+          "required": true
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "mappings": {
+        "telegram": "sendAudio",
+        "bale": "sendAudio",
+        "soroush": "uploadFile + sendFile",
+        "rubika": "requestSendFile + sendFile"
+      }
+    },
+    {
+      "id": "downloadFile",
+      "python": "download_file",
+      "javascript": "downloadFile",
+      "category": "media",
+      "rateTier": "media",
+      "params": [
+        {
+          "name": "fileId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "destPath",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "mappings": {
+        "telegram": "getFile + download",
+        "bale": "getFile + download",
+        "soroush": "downloadFile",
+        "rubika": "getFile + download"
+      }
+    },
+    {
+      "id": "getChat",
+      "python": "get_chat",
+      "javascript": "getChat",
+      "category": "chats",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "getChat",
+        "bale": "getChat",
+        "soroush": "getChat",
+        "rubika": "getChat"
+      }
+    },
+    {
+      "id": "getChatMemberCount",
+      "python": "get_chat_member_count",
+      "javascript": "getChatMemberCount",
+      "category": "chats",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "getChatMemberCount",
+        "bale": "getChatMembersCount",
+        "soroush": "getMembersCount",
+        "rubika": "getChatInfo.count_members"
+      }
+    },
+    {
+      "id": "pinChatMessage",
+      "python": "pin_chat_message",
+      "javascript": "pinChatMessage",
+      "category": "chats",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "messageId",
+          "type": "string | number",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "pinChatMessage",
+        "bale": "pinChatMessage",
+        "soroush": null,
+        "rubika": "setPinMessage"
+      }
+    },
+    {
+      "id": "setChatTitle",
+      "python": "set_chat_title",
+      "javascript": "setChatTitle",
+      "category": "chats",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "setChatTitle",
+        "bale": "setChatTitle",
+        "soroush": null,
+        "rubika": "editGroupInfo / editChannelInfo"
+      }
+    },
+    {
+      "id": "createChatInviteLink",
+      "python": "create_chat_invite_link",
+      "javascript": "createChatInviteLink",
+      "category": "chats",
+      "rateTier": "strict",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "memberLimit",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "mappings": {
+        "telegram": "createChatInviteLink",
+        "bale": "exportChatInviteLink",
+        "soroush": null,
+        "rubika": "getGroupLink / getChannelLink"
+      }
+    },
+    {
+      "id": "banChatMember",
+      "python": "ban_chat_member",
+      "javascript": "banChatMember",
+      "category": "moderation",
+      "rateTier": "strict",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "userId",
+          "type": "string | number",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "banChatMember",
+        "bale": "banChatMember",
+        "soroush": "banMember",
+        "rubika": "banChatMember"
+      }
+    },
+    {
+      "id": "unbanChatMember",
+      "python": "unban_chat_member",
+      "javascript": "unbanChatMember",
+      "category": "moderation",
+      "rateTier": "strict",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "userId",
+          "type": "string | number",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "unbanChatMember",
+        "bale": "unbanChatMember",
+        "soroush": "unbanMember",
+        "rubika": "unbanChatMember"
+      }
+    },
+    {
+      "id": "promoteChatMember",
+      "python": "promote_chat_member",
+      "javascript": "promoteChatMember",
+      "category": "moderation",
+      "rateTier": "strict",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "userId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "canDeleteMessages",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "mappings": {
+        "telegram": "promoteChatMember",
+        "bale": "promoteChatMember",
+        "soroush": null,
+        "rubika": "setGroupAdmin"
+      }
+    },
+    {
+      "id": "getChatAdministrators",
+      "python": "get_chat_administrators",
+      "javascript": "getChatAdministrators",
+      "category": "moderation",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "getChatAdministrators",
+        "bale": "getChatAdministrators",
+        "soroush": "getAdmins",
+        "rubika": "getGroupAdminMembers"
+      }
+    },
+    {
+      "id": "answerCallbackQuery",
+      "python": "answer_callback_query",
+      "javascript": "answerCallbackQuery",
+      "category": "keyboards",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "callbackQueryId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "showAlert",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "mappings": {
+        "telegram": "answerCallbackQuery",
+        "bale": "answerCallbackQuery",
+        "soroush": "answerCallback",
+        "rubika": "answerInlineButton"
+      }
+    },
+    {
+      "id": "buildInlineKeyboard",
+      "python": "build_inline_keyboard",
+      "javascript": "buildInlineKeyboard",
+      "category": "keyboards",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "rows",
+          "type": "Button[][]",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "reply_markup.inline_keyboard",
+        "bale": "reply_markup.inline_keyboard",
+        "soroush": "keyboard",
+        "rubika": "inline_keypad.rows"
+      }
+    },
+    {
+      "id": "sendPoll",
+      "python": "send_poll",
+      "javascript": "sendPoll",
+      "category": "polls",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "question",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "options",
+          "type": "string[]",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "sendPoll",
+        "bale": "sendPoll",
+        "soroush": null,
+        "rubika": "sendPoll"
+      }
+    },
+    {
+      "id": "sendInvoice",
+      "python": "send_invoice",
+      "javascript": "sendInvoice",
+      "category": "polls",
+      "rateTier": "strict",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "providerToken",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "sendInvoice",
+        "bale": "sendInvoice",
+        "soroush": null,
+        "rubika": null
+      }
+    },
+    {
+      "id": "getUpdates",
+      "python": "get_updates",
+      "javascript": "getUpdates",
+      "category": "updates",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "offset",
+          "type": "number | string",
+          "required": false
+        },
+        {
+          "name": "timeout",
+          "type": "number",
+          "required": false
+        }
+      ],
+      "mappings": {
+        "telegram": "getUpdates",
+        "bale": "getUpdates",
+        "soroush": "getMessages",
+        "rubika": "getUpdates"
+      }
+    },
+    {
+      "id": "setWebhook",
+      "python": "set_webhook",
+      "javascript": "setWebhook",
+      "category": "updates",
+      "rateTier": "strict",
+      "params": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "secretToken",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "mappings": {
+        "telegram": "setWebhook",
+        "bale": "setWebhook",
+        "soroush": "setWebhook",
+        "rubika": "updateBotEndpoints"
+      }
+    },
+    {
+      "id": "deleteWebhook",
+      "python": "delete_webhook",
+      "javascript": "deleteWebhook",
+      "category": "updates",
+      "rateTier": "standard",
+      "params": [],
+      "mappings": {
+        "telegram": "deleteWebhook",
+        "bale": "deleteWebhook",
+        "soroush": "removeWebhook",
+        "rubika": "updateBotEndpoints"
+      }
+    },
+    {
+      "id": "getMe",
+      "python": "get_me",
+      "javascript": "getMe",
+      "category": "auth",
+      "rateTier": "standard",
+      "params": [],
+      "mappings": {
+        "telegram": "getMe",
+        "bale": "getMe",
+        "soroush": "getMe",
+        "rubika": "getMe"
+      }
+    },
+    {
+      "id": "authSendCode",
+      "python": "auth.send_code",
+      "javascript": "auth.sendCode",
+      "category": "auth",
+      "rateTier": "strict",
+      "params": [
+        {
+          "name": "phone",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "auth.sendCode (MTProto)",
+        "bale": "auth.sendCode",
+        "soroush": null,
+        "rubika": "sendCode (tmp_session AES)"
+      }
+    },
+    {
+      "id": "authSignIn",
+      "python": "auth.sign_in",
+      "javascript": "auth.signIn",
+      "category": "auth",
+      "rateTier": "strict",
+      "params": [
+        {
+          "name": "challengeId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "mappings": {
+        "telegram": "auth.signIn (MTProto)",
+        "bale": "auth.verifyOtp",
+        "soroush": null,
+        "rubika": "signIn + registerDevice (RSA)"
+      }
+    },
+    {
+      "id": "exportSession",
+      "python": "export_session",
+      "javascript": "exportSession",
+      "category": "auth",
+      "rateTier": "standard",
+      "params": [],
+      "mappings": {
+        "telegram": "SessionVault.seal",
+        "bale": "SessionVault.seal",
+        "soroush": "SessionVault.seal",
+        "rubika": "SessionVault.seal"
+      }
+    },
+    {
+      "id": "sendChatAction",
+      "python": "send_chat_action",
+      "javascript": "sendChatAction",
+      "category": "messaging",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "action",
+          "type": "\"typing\" | \"upload_photo\" | \"upload_document\"",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "sendChatAction",
+        "bale": "sendChatAction",
+        "soroush": null,
+        "rubika": "sendChatActivity"
+      }
+    },
+    {
+      "id": "setMessageReaction",
+      "python": "set_message_reaction",
+      "javascript": "setMessageReaction",
+      "category": "messaging",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "messageId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "emoji",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "setMessageReaction",
+        "bale": null,
+        "soroush": null,
+        "rubika": "actionOnMessageReaction"
+      }
+    },
+    {
+      "id": "sendMediaGroup",
+      "python": "send_media_group",
+      "javascript": "sendMediaGroup",
+      "category": "media",
+      "rateTier": "media",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "media",
+          "type": "MediaItem[]",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "sendMediaGroup",
+        "bale": "sendMediaGroup",
+        "soroush": "batchSendFile (adapter)",
+        "rubika": "batchSendFile (adapter)"
+      }
+    },
+    {
+      "id": "sendSticker",
+      "python": "send_sticker",
+      "javascript": "sendSticker",
+      "category": "media",
+      "rateTier": "media",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "sticker",
+          "type": "InputFile",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "sendSticker",
+        "bale": "sendSticker",
+        "soroush": null,
+        "rubika": "sendSticker"
+      }
+    },
+    {
+      "id": "setChatPermissions",
+      "python": "set_chat_permissions",
+      "javascript": "setChatPermissions",
+      "category": "moderation",
+      "rateTier": "strict",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "canSendMessages",
+          "type": "boolean",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "setChatPermissions",
+        "bale": "setChatPermissions",
+        "soroush": null,
+        "rubika": "setGroupDefaultAccess"
+      }
+    },
+    {
+      "id": "setSlowMode",
+      "python": "set_slow_mode",
+      "javascript": "setSlowMode",
+      "category": "moderation",
+      "rateTier": "strict",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "delaySeconds",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "setChatSlowModeDelay",
+        "bale": null,
+        "soroush": null,
+        "rubika": "setGroupTimer"
+      }
+    },
+    {
+      "id": "usePlugin",
+      "python": "use",
+      "javascript": "use",
+      "category": "auth",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "plugin",
+          "type": "SoftBotPyPlugin",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "softbotpy.plugins",
+        "bale": "softbotpy.plugins",
+        "soroush": "softbotpy.plugins",
+        "rubika": "softbotpy.plugins"
+      }
+    },
+    {
+      "id": "registerAdapter",
+      "python": "register_adapter",
+      "javascript": "registerAdapter",
+      "category": "auth",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "adapter",
+          "type": "PlatformAdapter",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "softbotpy.registry",
+        "bale": "softbotpy.registry",
+        "soroush": "softbotpy.registry",
+        "rubika": "softbotpy.registry"
+      }
+    },
+    {
+      "id": "postStory",
+      "python": "stories.post",
+      "javascript": "stories.post",
+      "category": "stories",
+      "rateTier": "media",
+      "params": [
+        {
+          "name": "media",
+          "type": "InputFile",
+          "required": true
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "periodHours",
+          "type": "6 | 12 | 24 | 48",
+          "required": false
+        },
+        {
+          "name": "privacy",
+          "type": "\"everyone\" | \"contacts\" | \"close_friends\"",
+          "required": false
+        }
+      ],
+      "mappings": {
+        "telegram": "stories.sendStory",
+        "bale": "story.publish (client)",
+        "soroush": "stories.create",
+        "rubika": "addStory"
+      }
+    },
+    {
+      "id": "editStory",
+      "python": "stories.edit",
+      "javascript": "stories.edit",
+      "category": "stories",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "storyId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "mappings": {
+        "telegram": "stories.editStory",
+        "bale": null,
+        "soroush": null,
+        "rubika": "editStory"
+      }
+    },
+    {
+      "id": "deleteStory",
+      "python": "stories.delete",
+      "javascript": "stories.delete",
+      "category": "stories",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "storyIds",
+          "type": "string[]",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "stories.deleteStories",
+        "bale": "story.delete",
+        "soroush": "stories.delete",
+        "rubika": "deleteStory"
+      }
+    },
+    {
+      "id": "getPeerStories",
+      "python": "stories.list",
+      "javascript": "stories.list",
+      "category": "stories",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "peerId",
+          "type": "string | number",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "stories.getPeerStories",
+        "bale": "story.list",
+        "soroush": "stories.getList",
+        "rubika": "getStories"
+      }
+    },
+    {
+      "id": "getStoryViews",
+      "python": "stories.get_views",
+      "javascript": "stories.getViews",
+      "category": "stories",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "storyId",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "stories.getStoryViewsList",
+        "bale": "story.getViews",
+        "soroush": "stories.views",
+        "rubika": "getStoryViewers"
+      }
+    },
+    {
+      "id": "reactStory",
+      "python": "stories.react",
+      "javascript": "stories.react",
+      "category": "stories",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "peerId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "storyId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "emoji",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "stories.sendReaction",
+        "bale": null,
+        "soroush": null,
+        "rubika": "reactStory"
+      }
+    },
+    {
+      "id": "botCommand",
+      "python": "bot.command",
+      "javascript": "bot.command",
+      "category": "bots",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "command",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "handler",
+          "type": "(ctx) => Promise<void>",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "softbotpy.bot.router",
+        "bale": "softbotpy.bot.router",
+        "soroush": "softbotpy.bot.router",
+        "rubika": "softbotpy.bot.router"
+      }
+    },
+    {
+      "id": "botOnMessage",
+      "python": "bot.on_message",
+      "javascript": "bot.onMessage",
+      "category": "bots",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "filter",
+          "type": "MessageFilter",
+          "required": false
+        },
+        {
+          "name": "handler",
+          "type": "(ctx) => Promise<void>",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "softbotpy.bot.on",
+        "bale": "softbotpy.bot.on",
+        "soroush": "softbotpy.bot.on",
+        "rubika": "softbotpy.bot.on"
+      }
+    },
+    {
+      "id": "botOnCallback",
+      "python": "bot.on_callback",
+      "javascript": "bot.onCallback",
+      "category": "bots",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "pattern",
+          "type": "string | RegExp",
+          "required": true
+        },
+        {
+          "name": "handler",
+          "type": "(ctx) => Promise<void>",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "softbotpy.bot.callback",
+        "bale": "softbotpy.bot.callback",
+        "soroush": "softbotpy.bot.callback",
+        "rubika": "softbotpy.bot.callback"
+      }
+    },
+    {
+      "id": "setMyCommands",
+      "python": "set_my_commands",
+      "javascript": "setMyCommands",
+      "category": "bots",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "commands",
+          "type": "BotCommand[]",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "setMyCommands",
+        "bale": "setMyCommands",
+        "soroush": null,
+        "rubika": "setCommands"
+      }
+    },
+    {
+      "id": "answerInlineQuery",
+      "python": "answer_inline_query",
+      "javascript": "answerInlineQuery",
+      "category": "bots",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "inlineQueryId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "results",
+          "type": "InlineResult[]",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "answerInlineQuery",
+        "bale": "answerInlineQuery",
+        "soroush": null,
+        "rubika": null
+      }
+    },
+    {
+      "id": "setChatMenuButton",
+      "python": "set_chat_menu_button",
+      "javascript": "setChatMenuButton",
+      "category": "keyboards",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "webAppUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "setChatMenuButton",
+        "bale": "setChatMenuButton",
+        "soroush": null,
+        "rubika": "setBotMenu"
+      }
+    },
+    {
+      "id": "createVoiceChat",
+      "python": "calls.create_voice_chat",
+      "javascript": "calls.createVoiceChat",
+      "category": "calls",
+      "rateTier": "strict",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "mappings": {
+        "telegram": "phone.createGroupCall",
+        "bale": null,
+        "soroush": null,
+        "rubika": "createGroupVoiceChat"
+      }
+    },
+    {
+      "id": "endVoiceChat",
+      "python": "calls.end_voice_chat",
+      "javascript": "calls.endVoiceChat",
+      "category": "calls",
+      "rateTier": "strict",
+      "params": [
+        {
+          "name": "callId",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "phone.discardGroupCall",
+        "bale": null,
+        "soroush": null,
+        "rubika": "discardGroupVoiceChat"
+      }
+    },
+    {
+      "id": "createForumTopic",
+      "python": "create_forum_topic",
+      "javascript": "createForumTopic",
+      "category": "topics",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "chatId",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "createForumTopic",
+        "bale": null,
+        "soroush": null,
+        "rubika": null
+      }
+    },
+    {
+      "id": "createChatFolder",
+      "python": "create_chat_folder",
+      "javascript": "createChatFolder",
+      "category": "topics",
+      "rateTier": "standard",
+      "params": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "chatIds",
+          "type": "string[]",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "messages.updateDialogFilter",
+        "bale": "folder.create",
+        "soroush": null,
+        "rubika": "addFolder"
+      }
+    },
+    {
+      "id": "getContacts",
+      "python": "contacts.list",
+      "javascript": "contacts.list",
+      "category": "contacts",
+      "rateTier": "standard",
+      "params": [],
+      "mappings": {
+        "telegram": "contacts.getContacts",
+        "bale": "contacts.list",
+        "soroush": null,
+        "rubika": "getContacts"
+      }
+    },
+    {
+      "id": "updateProfile",
+      "python": "profile.update",
+      "javascript": "profile.update",
+      "category": "contacts",
+      "rateTier": "strict",
+      "params": [
+        {
+          "name": "firstName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "bio",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "mappings": {
+        "telegram": "account.updateProfile",
+        "bale": "profile.update",
+        "soroush": null,
+        "rubika": "updateProfile"
+      }
+    },
+    {
+      "id": "setProfilePhoto",
+      "python": "profile.set_photo",
+      "javascript": "profile.setPhoto",
+      "category": "contacts",
+      "rateTier": "media",
+      "params": [
+        {
+          "name": "photo",
+          "type": "InputFile",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "photos.uploadProfilePhoto",
+        "bale": "setChatPhoto",
+        "soroush": null,
+        "rubika": "uploadAvatar"
+      }
+    },
+    {
+      "id": "blockUser",
+      "python": "contacts.block",
+      "javascript": "contacts.block",
+      "category": "contacts",
+      "rateTier": "strict",
+      "params": [
+        {
+          "name": "userId",
+          "type": "string | number",
+          "required": true
+        }
+      ],
+      "mappings": {
+        "telegram": "contacts.block",
+        "bale": "contacts.block",
+        "soroush": null,
+        "rubika": "setBlockUser"
+      }
+    },
+    {
+      "id": "logout",
+      "python": "logout",
+      "javascript": "logout",
+      "category": "auth",
+      "rateTier": "standard",
+      "params": [],
+      "mappings": {
+        "telegram": "logOut",
+        "bale": "logOut",
+        "soroush": "SessionVault.wipe",
+        "rubika": "logout"
+      }
+    }
+  ]
+}

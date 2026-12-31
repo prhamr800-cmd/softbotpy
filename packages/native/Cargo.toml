@@ -1,0 +1,25 @@
+[package]
+name = "softbotpy-native"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Optional native Rust accelerator for SoftBotPy (PyO3 + WebAssembly)"
+
+[lib]
+name = "softbotpy_native"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+python = ["dep:pyo3"]
+wasm = ["dep:wasm-bindgen"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module"], optional = true }
+wasm-bindgen = { version = "0.2", optional = true }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
