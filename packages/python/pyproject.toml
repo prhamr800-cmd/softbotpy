@@ -46,6 +46,8 @@ dependencies = [
   "httpx[http2]>=0.27.0",
   "pydantic>=2.7.0",
 ]
+
+[project.urls]
 Homepage = "https://github.com/prhamr800-cmd/softbotpy"
 Documentation = "https://github.com/prhamr800-cmd/softbotpy/tree/main/packages/python/docs"
 Repository = "https://github.com/prhamr800-cmd/softbotpy"
