@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "softbotpy"
-version = "1.0.0"
+version = "1.0.1"
 description = "Ultra-fast unified Python SDK for Telegram, Bale, Soroush+, and Rubika supporting Bot API, OTP/MTProto sessions, AES-256-GCM SessionVault, and built-in anti-filter failover"
 readme = "README.md"
 license = { text = "MIT" }
